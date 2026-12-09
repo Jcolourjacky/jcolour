@@ -34,7 +34,7 @@ MainSidebar::MainSidebar(QWidget* parent) : QWidget(parent) {
         "  font-size:13px; color:#3b3f46; background:transparent; }"
         "#mainSidebar QPushButton:hover { background:#ececef; }"
         "#mainSidebar QPushButton:checked {"
-        "  background:#2e7dd7; color:#ffffff; font-weight:600; }"
+        "  background:#D6007E; color:#ffffff; font-weight:600; }"
         "QLabel#sideFoot { color:#a3a8b0; font-size:11px; padding:8px 11px; }"
     );
 
@@ -44,7 +44,7 @@ MainSidebar::MainSidebar(QWidget* parent) : QWidget(parent) {
 
     // Logo: j + colour (accent)
     auto* logo = new QLabel(QStringLiteral(
-        "<span style='color:#23262b'>j</span><span style='color:#2e7dd7'>colour</span>"));
+        "<span style='color:#23262b'>j</span><span style='color:#D6007E'>colour</span>"));
     logo->setTextFormat(Qt::RichText);
     logo->setStyleSheet("font-size:17px;font-weight:700;letter-spacing:1px;padding:6px 10px 14px;");
     lay->addWidget(logo);

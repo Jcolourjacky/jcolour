@@ -1,5 +1,7 @@
 <RCC>
     <qresource prefix="/">
         <file>logo.png</file>
+        <file>jcolour-bird.png</file>
+        <file>fonts/Outfit-Variable.ttf</file>
     </qresource>
 </RCC>

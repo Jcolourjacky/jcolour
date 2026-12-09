@@ -219,6 +219,8 @@ set(JCOLOUR_SOURCES
     # layout window (design truth: design/jcolour_optimized.html).
     ui/layout_window.cpp
     ui/layout_window.h
+    ui/chroza_shell.cpp
+    ui/chroza_shell.h
 
     # Qt resource bundle (logo, etc.)
     resources/resources.qrc

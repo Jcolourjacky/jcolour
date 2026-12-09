@@ -262,7 +262,7 @@ QWidget* MainWindow::buildJobsPage() {
     // Native shell rewrite (increment 1): entry to the print-environment
     // manager — the hub that connects printer + linearization + colour mgmt.
     auto* envBtn = new QPushButton(QStringLiteral("打印环境 / 校准…"));
-    envBtn->setStyleSheet("background:#eaf2fc;border:1px solid #bcd4f2;color:#1f5fa8;"
+    envBtn->setStyleSheet("background:#FCE8F3;border:1px solid #F2B8D8;color:#A8005F;"
                           "border-radius:7px;padding:5px 11px;font-size:12.5px;font-weight:600;");
     connect(envBtn, &QPushButton::clicked, this, [this] {
         jcolour::ui::PrintEnvironmentManager dlg(this);

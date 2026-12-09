@@ -145,7 +145,7 @@ void SplitToneWheel::paintEvent(QPaintEvent*) {
     for (int i = 0; i < kZones; ++i) {
         QPointF s = toScreen(pts_[i]);
         QColor fill = labToColor(78.0, pts_[i].a * 55.0, pts_[i].b * 55.0);
-        p.setPen(QPen(i == dragging_ ? QColor("#2e7dd7") : QColor("#3b3f46"),
+        p.setPen(QPen(i == dragging_ ? QColor("#D6007E") : QColor("#3b3f46"),
                       i == dragging_ ? 2.4 : 1.6));
         p.setBrush(fill);
         p.drawEllipse(s, kHandleR, kHandleR);

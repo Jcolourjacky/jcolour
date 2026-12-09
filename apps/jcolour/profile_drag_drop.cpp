@@ -33,7 +33,7 @@ ProfileDropZone::ProfileDropZone(QWidget* parent)
                   "} "
                   "ProfileDropZone[dragOver=true] { "
                   "background-color: #3a3a3a; "
-                  "border-color: #0078d4; "
+                  "border-color: #D6007E; "
                   "}");
 }
 
@@ -172,7 +172,7 @@ ProfileImportDialog::ProfileImportDialog(QWidget* parent)
 
     importBtn_ = new QPushButton("Import");
     importBtn_->setEnabled(false);
-    importBtn_->setStyleSheet("background-color: #0078d4; color: #1f1f1f;");
+    importBtn_->setStyleSheet("background-color: #D6007E; color: #1f1f1f;");
     connect(importBtn_, &QPushButton::clicked, this, &ProfileImportDialog::onImport);
     buttonLayout->addWidget(importBtn_);
 

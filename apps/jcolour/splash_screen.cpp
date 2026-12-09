@@ -41,7 +41,7 @@ const QVector<ModuleEntry>& moduleMatrix() {
 
 QLabel* checkMark() {
     auto* dot = new QLabel(QString::fromUtf8("\xE2\x97\x8F")); // ●
-    dot->setStyleSheet("color:#2e7dd7; font-size:9px;");
+    dot->setStyleSheet("color:#D6007E; font-size:9px;");
     dot->setFixedWidth(12);
     dot->setAlignment(Qt::AlignCenter);
     return dot;
@@ -66,7 +66,7 @@ SplashScreen::SplashScreen(QWidget* parent)
         "  background:#ececec; border:none; border-radius:1px; height:3px; "
         "  text-align:center; color:transparent;"
         "}"
-        "QProgressBar::chunk { background:#2e7dd7; }"
+        "QProgressBar::chunk { background:#D6007E; }"
     );
 
     auto* root = new QVBoxLayout(this);
@@ -160,7 +160,7 @@ SplashScreen::SplashScreen(QWidget* parent)
     continueBtn_->setVisible(false);
     continueBtn_->setStyleSheet(R"(
         QPushButton {
-            background: #2e7dd7;
+            background: #D6007E;
             color: #1f1f1f;
             border: none;
             border-radius: 6px;

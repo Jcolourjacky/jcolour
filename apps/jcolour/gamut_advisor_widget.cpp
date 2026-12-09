@@ -12,7 +12,7 @@ namespace jcolour {
 namespace ui {
 
 namespace {
-constexpr const char* kAccent = "#2e7dd7";
+constexpr const char* kAccent = "#D6007E";
 
 QString intentName(int intent) {
     switch (intent) {
@@ -80,7 +80,7 @@ GamutAdvisorWidget::GamutAdvisorWidget(QWidget* parent) : QWidget(parent) {
 
     applyBtn_ = new QPushButton(QStringLiteral("套用最佳建議"));
     applyBtn_->setCursor(Qt::PointingHandCursor);
-    applyBtn_->setStyleSheet("QPushButton{background:#fff;border:1px solid #2e7dd7;color:#2e7dd7;"
+    applyBtn_->setStyleSheet("QPushButton{background:#fff;border:1px solid #D6007E;color:#D6007E;"
                              "border-radius:7px;padding:7px 14px;font-size:12px;font-weight:600;}");
     applyBtn_->setVisible(false);
     connect(applyBtn_, &QPushButton::clicked, this, [this] {
@@ -133,8 +133,8 @@ void GamutAdvisorWidget::runAnalysis() {
     analysisBars_->setVisible(true);
 
     primaryCard_->setText(QString(
-        "<div style='background:#eaf2fc;border-radius:8px;padding:8px 10px;'>"
-        "<b style='color:#1f5fa8;'>建議：%1%2</b>"
+        "<div style='background:#FCE8F3;border-radius:8px;padding:8px 10px;'>"
+        "<b style='color:#A8005F;'>建議：%1%2</b>"
         "<div style='font-size:11px;color:#3b3f46;margin-top:3px;'>信心 %3% · %4</div></div>")
         .arg(intentName(recs[0].intent),
              recs[0].bpc ? QStringLiteral(" + BPC") : QString())

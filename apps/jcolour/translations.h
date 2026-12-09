@@ -11,7 +11,7 @@ class Translator : public QObject {
 public:
     static Translator& instance();
 
-    enum class Language { English, Chinese };
+    enum class Language { English, Chinese, TraditionalChinese };   // Chinese = 简体
     Q_ENUM(Language)
 
     void setLanguage(Language lang);

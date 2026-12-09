@@ -42,9 +42,9 @@ protected:
     void paintEvent(QPaintEvent*) override {
         QPainter g(this);
         g.setRenderHint(QPainter::Antialiasing);
-        g.fillRect(rect(), QColor("#FAFAF7"));
+        g.fillRect(rect(), QColor("#FFFFFF"));
         const QRectF r = rect().adjusted(34, 8, -8, -22);
-        g.setPen(QPen(QColor("#DDD9CF"), 1));
+        g.setPen(QPen(QColor("#E4E4E0"), 1));
         g.drawRect(r);
         for (int q = 1; q < 4; ++q) {
             g.drawLine(QPointF(r.x() + r.width() * q / 4, r.y()),
@@ -52,7 +52,7 @@ protected:
             g.drawLine(QPointF(r.x(), r.y() + r.height() * q / 4),
                        QPointF(r.right(), r.y() + r.height() * q / 4));
         }
-        g.setPen(QColor("#8A8779"));
+        g.setPen(QColor("#6E6E6A"));
         g.drawText(QRectF(0, r.y() - 4, 30, 14), Qt::AlignRight, "255");
         g.drawText(QRectF(0, r.bottom() - 10, 30, 14), Qt::AlignRight, "0");
         g.drawText(QRectF(r.x(), r.bottom() + 4, r.width(), 16), Qt::AlignCenter,
@@ -69,7 +69,7 @@ protected:
             if (i == 0) base.moveTo(X(tones[i]), Y(v));
             else base.lineTo(X(tones[i]), Y(v));
         }
-        g.setPen(QPen(QColor("#8A8779"), 1, Qt::DashLine));
+        g.setPen(QPen(QColor("#6E6E6A"), 1, Qt::DashLine));
         g.drawPath(base);
 
         if (hasCurves) {
@@ -86,7 +86,7 @@ protected:
                 g.drawPath(p);
             }
         }
-        g.setPen(QColor("#4A4740"));
+        g.setPen(QColor("#3A3A38"));
         g.drawText(QRectF(r.x() + 6, r.y() + 4, 300, 14), Qt::AlignLeft,
                    hasCurves ? QStringLiteral("R/G/B 校正曲线（虚线 = 未校正中性基线）")
                              : QStringLiteral("虚线 = 中性基线；预测后显示校正曲线"));
@@ -131,7 +131,7 @@ G7RgbDialog::G7RgbDialog(const QString& paperName, QWidget* parent)
     v->addLayout(row);
 
     modelInfo_ = new QLabel;
-    modelInfo_->setStyleSheet("font-family:Menlo,monospace;font-size:11px;color:#0A6E8C;");
+    modelInfo_->setStyleSheet("font-family:Menlo,monospace;font-size:11px;color:#A8005F;");
     v->addWidget(modelInfo_);
 
     curveView_ = new G7RgbCurveView;
@@ -150,8 +150,8 @@ G7RgbDialog::G7RgbDialog(const QString& paperName, QWidget* parent)
     verdict_ = new QLabel(QStringLiteral("测量并预测后在此给出 G7+ Grayscale 判定。"));
     verdict_->setWordWrap(true);
     verdict_->setStyleSheet(
-        "background:#E7F7FD;border:1px solid #A9E4F7;border-radius:6px;"
-        "padding:9px 12px;color:#100A36;");
+        "background:#FCE8F3;border:1px solid #F2B8D8;border-radius:6px;"
+        "padding:9px 12px;color:#1A1A1A;");
     v->addWidget(verdict_);
 
     auto* btns = new QHBoxLayout;
@@ -163,7 +163,7 @@ G7RgbDialog::G7RgbDialog(const QString& paperName, QWidget* parent)
     applyBtn_->setEnabled(false);
     auto* close = new QPushButton(QStringLiteral("关闭"));
     progress_ = new QLabel;
-    progress_->setStyleSheet("color:#7A776D;");
+    progress_->setStyleSheet("color:#5E5E5B;");
     btns->addWidget(print);
     btns->addWidget(meas);
     btns->addWidget(sim);

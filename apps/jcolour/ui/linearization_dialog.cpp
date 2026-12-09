@@ -39,14 +39,14 @@ protected:
         p.setRenderHint(QPainter::Antialiasing);
         p.fillRect(rect(), QColor("#FFFFFF"));
         const QRectF r = rect().adjusted(34, 12, -12, -28);
-        p.setPen(QColor("#DDD9CF"));
+        p.setPen(QColor("#E4E4E0"));
         p.drawRect(r);
         for (int i = 1; i < 4; ++i) {
             p.drawLine(QPointF(r.left() + r.width() * i / 4, r.top()), QPointF(r.left() + r.width() * i / 4, r.bottom()));
             p.drawLine(QPointF(r.left(), r.top() + r.height() * i / 4), QPointF(r.right(), r.top() + r.height() * i / 4));
         }
         QFont f = p.font(); f.setPointSizeF(8.5); p.setFont(f);
-        p.setPen(QColor("#8A8779"));
+        p.setPen(QColor("#6E6E6A"));
         p.drawText(QRectF(r.left(), r.bottom() + 4, r.width(), 14), Qt::AlignCenter,
                    QStringLiteral("输入 0–100%（灰：原始墨量；蓝：请求值）"));
         p.drawText(QRectF(0, r.top(), 30, 14), Qt::AlignRight, QStringLiteral("100"));
@@ -55,7 +55,7 @@ protected:
         p.setPen(QPen(QColor("#B8B4A8"), 1, Qt::DashLine));
         p.drawLine(pt(0, 0), pt(1, 1));
         if (!has_ || !cb_.ramp.valid()) {
-            p.setPen(QColor("#8A8779"));
+            p.setPen(QColor("#6E6E6A"));
             p.drawText(r, Qt::AlignCenter, QStringLiteral("测完该通道后显示曲线"));
             return;
         }
@@ -67,11 +67,11 @@ protected:
             const double y = ramp_sctv_at(cb_.ramp, std::min(u, L), L) / 100.0;
             i == 0 ? raw.moveTo(pt(u, y)) : raw.lineTo(pt(u, std::min(1.05, y)));
         }
-        p.setPen(QPen(QColor("#8A8779"), 1.6));
+        p.setPen(QPen(QColor("#6E6E6A"), 1.6));
         p.drawPath(raw);
         for (const auto& rp : cb_.ramp.patches) {
             const double y = ramp_sctv_at(cb_.ramp, std::min(rp.input, L), L) / 100.0;
-            p.setBrush(QColor("#8A8779"));
+            p.setBrush(QColor("#6E6E6A"));
             p.drawEllipse(pt(rp.input, std::min(1.05, y)), 2.5, 2.5);
         }
         // 线性化曲线：x = 请求值 t，y = 设备墨量 u
@@ -80,7 +80,7 @@ protected:
             const double t = i / 100.0;
             i == 0 ? lin.moveTo(pt(t, cb_.curve.apply(t))) : lin.lineTo(pt(t, cb_.curve.apply(t)));
         }
-        p.setPen(QPen(QColor("#0A6E8C"), 2.2));
+        p.setPen(QPen(QColor("#A8005F"), 2.2));
         p.setBrush(Qt::NoBrush);
         p.drawPath(lin);
         // 墨限线
@@ -148,7 +148,7 @@ LinearizationDialog::LinearizationDialog(const QString& paperName, const PrintBa
         "（ΔE00 距纸白达峰值 98%），可手改；墨限内按 <b>SCTV（ISO 20654）</b>反解线性化曲线。"
         "完成后才能测总墨量 TIL，TIL 测完才能做 G7 / ICC。"));
     intro->setWordWrap(true);
-    intro->setStyleSheet("color:#4A4740;");
+    intro->setStyleSheet("color:#3A3A38;");
     v->addWidget(intro);
 
     auto* bar = new QHBoxLayout;
@@ -157,7 +157,7 @@ LinearizationDialog::LinearizationDialog(const QString& paperName, const PrintBa
     auto* simBtn = new QPushButton(QStringLiteral("模拟整张（无仪器演示）"));
     simBtn->setToolTip(QStringLiteral("用内置模拟打印机生成读数，结果标「模拟」，仅供熟悉流程"));
     progress_ = new QLabel;
-    progress_->setStyleSheet("font-family:Menlo,monospace;color:#0A6E8C;");
+    progress_->setStyleSheet("font-family:Menlo,monospace;color:#A8005F;");
     bar->addWidget(printBtn);
     bar->addWidget(measBtn);
     bar->addWidget(simBtn);
@@ -185,7 +185,7 @@ LinearizationDialog::LinearizationDialog(const QString& paperName, const PrintBa
 
     grayInfo_ = new QLabel;
     grayInfo_->setWordWrap(true);
-    grayInfo_->setStyleSheet("font-size:11.5px;color:#4A4740;");
+    grayInfo_->setStyleSheet("font-size:11.5px;color:#3A3A38;");
     auto* grayRow = new QHBoxLayout;
     auto* grayBtn = new QPushButton(QStringLiteral("实测基准灰块 (i1)"));
     grayBtn->setToolTip(QStringLiteral("线性化完成后，打印再校准靶上的 3 个灰块并实测，作为换纸 / 换墨批次后再校准的对照"));
@@ -195,8 +195,8 @@ LinearizationDialog::LinearizationDialog(const QString& paperName, const PrintBa
 
     verdict_ = new QLabel;
     verdict_->setWordWrap(true);
-    verdict_->setStyleSheet("background:#E7F7FD;border:1px solid #A9E4F7;border-radius:6px;"
-                            "padding:8px 12px;color:#100A36;");
+    verdict_->setStyleSheet("background:#FCE8F3;border:1px solid #F2B8D8;border-radius:6px;"
+                            "padding:8px 12px;color:#1A1A1A;");
     v->addWidget(verdict_);
 
     auto* btns = new QHBoxLayout;
@@ -283,7 +283,7 @@ void LinearizationDialog::refreshRow(int i) {
     if (!cb || cb->curve.empty()) {
         for (int c : {2, 4, 5}) table_->item(i, c)->setText(QStringLiteral("—"));
         table_->item(i, 6)->setText(n ? QStringLiteral("测量中") : QStringLiteral("未测"));
-        table_->item(i, 6)->setForeground(QColor("#8A8779"));
+        table_->item(i, 6)->setForeground(QColor("#6E6E6A"));
         return;
     }
     table_->item(i, 2)->setText(QStringLiteral("%1%").arg(int(std::lround(cb->limit.limit * 100))));

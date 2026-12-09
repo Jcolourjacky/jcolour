@@ -138,7 +138,7 @@ void TestPrintDialog::setupUI() {
 
     auto* printBtn = new QPushButton("Print Test");
     printBtn->setDefault(true);
-    printBtn->setStyleSheet("background-color: #0078d4; color: #1f1f1f; padding: 6px 24px;");
+    printBtn->setStyleSheet("background-color: #D6007E; color: #1f1f1f; padding: 6px 24px;");
     connect(printBtn, &QPushButton::clicked, this, &TestPrintDialog::onPrint);
     buttonLayout->addWidget(printBtn);
 

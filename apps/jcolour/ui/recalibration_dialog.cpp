@@ -56,7 +56,7 @@ RecalibrationDialog::RecalibrationDialog(QWidget* parent, const QString& configI
         "打一张 <b>48 块</b>的小靶（每通道 4 阶 + 纸白 + 3 个灰），把机器拉回建档时的状态。"
         "<b>只更新线性化，不重建特性文件</b>——ICC、G7、墨限、TIL 都不动。"));
     intro->setWordWrap(true);
-    intro->setStyleSheet("color:#4A4740;");
+    intro->setStyleSheet("color:#3A3A38;");
     v->addWidget(intro);
 
     auto* row = new QHBoxLayout;
@@ -76,7 +76,7 @@ RecalibrationDialog::RecalibrationDialog(QWidget* parent, const QString& configI
 
     envInfo_ = new QLabel;
     envInfo_->setWordWrap(true);
-    envInfo_->setStyleSheet("font-size:11.5px;color:#7A776D;");
+    envInfo_->setStyleSheet("font-size:11.5px;color:#5E5E5B;");
     v->addWidget(envInfo_);
 
     auto* bar = new QHBoxLayout;
@@ -87,7 +87,7 @@ RecalibrationDialog::RecalibrationDialog(QWidget* parent, const QString& configI
     computeBtn_ = new QPushButton(QStringLiteral("计算校正"));
     verifyBtn_ = new QPushButton(QStringLiteral("复测验证（经新曲线）"));
     progress_ = new QLabel;
-    progress_->setStyleSheet("font-family:Menlo,monospace;color:#0A6E8C;");
+    progress_->setStyleSheet("font-family:Menlo,monospace;color:#A8005F;");
     for (auto* b : {printBtn, measBtn, simBtn, computeBtn_, verifyBtn_}) bar->addWidget(b);
     bar->addSpacing(10);
     bar->addWidget(progress_);
@@ -117,8 +117,8 @@ RecalibrationDialog::RecalibrationDialog(QWidget* parent, const QString& configI
 
     summary_ = new QLabel;
     summary_->setWordWrap(true);
-    summary_->setStyleSheet("background:#E7F7FD;border:1px solid #A9E4F7;border-radius:6px;"
-                            "padding:9px 12px;color:#100A36;");
+    summary_->setStyleSheet("background:#FCE8F3;border:1px solid #F2B8D8;border-radius:6px;"
+                            "padding:9px 12px;color:#1A1A1A;");
     v->addWidget(summary_);
 
     auto* btns = new QHBoxLayout;
@@ -467,7 +467,7 @@ void RecalibrationDialog::refreshSummary() {
     else
         txt += QStringLiteral("<br>下一步：「复测验证」确认效果，或直接「应用」。");
     if (!warn.isEmpty()) txt += QStringLiteral("<br><span style='color:#B58900'>⚠ %1</span>").arg(warn.join(QStringLiteral("；")));
-    if (simulated_) txt += QStringLiteral("<br><span style='color:#8A8779'>本次读数含模拟数据，仅演示流程。</span>");
+    if (simulated_) txt += QStringLiteral("<br><span style='color:#6E6E6A'>本次读数含模拟数据，仅演示流程。</span>");
     summary_->setText(txt);
 }
 

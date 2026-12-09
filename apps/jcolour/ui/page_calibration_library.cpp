@@ -14,7 +14,7 @@
 namespace jcolour {
 
 namespace {
-constexpr const char* kAccent = "#2e7dd7";
+constexpr const char* kAccent = "#D6007E";
 constexpr const char* kOk      = "#2f8c4f";
 
 QString daysAgo(const QDateTime& dt) {
@@ -229,7 +229,7 @@ QWidget* CalibrationLibraryPage::buildNewRow() {
     auto* plus = new QLabel("＋");
     plus->setFixedSize(30, 30);
     plus->setAlignment(Qt::AlignCenter);
-    plus->setStyleSheet("background:#eaf2fc;color:#2e7dd7;border-radius:15px;font-size:18px;font-weight:700;");
+    plus->setStyleSheet("background:#FCE8F3;color:#D6007E;border-radius:15px;font-size:18px;font-weight:700;");
     h->addWidget(plus);
     auto* box = new QVBoxLayout; box->setSpacing(2);
     auto* t = new QLabel(QStringLiteral("新建校準"));

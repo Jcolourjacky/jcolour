@@ -132,7 +132,7 @@ QToolButton* iconBtn(ic::Icon glyph, const QString& tip, QWidget* parent = nullp
     b->setStyleSheet(
         "QToolButton{border:none;border-radius:6px;}"
         "QToolButton:hover{background:rgba(16,10,54,.08);}"
-        "QToolButton:checked{background:#100A36;}");
+        "QToolButton:checked{background:#1A1A1A;}");
     return b;
 }
 QFrame* vsep() {
@@ -249,7 +249,7 @@ void LayoutCanvas::paintEvent(QPaintEvent*) {
     g.setRenderHint(QPainter::Antialiasing);
 
     // checkerboard workspace
-    g.fillRect(rect(), QColor("#ECEAE3"));
+    g.fillRect(rect(), QColor("#F5F5F3"));
     for (int yy = 0; yy < height(); yy += 22)
         for (int xx = ((yy / 22) % 2) * 22; xx < width(); xx += 44)
             g.fillRect(xx, yy, 22, 22, QColor("#E3E0D7"));
@@ -280,7 +280,7 @@ void LayoutCanvas::paintEvent(QPaintEvent*) {
             tf.setPointSizeF(qMax(7.0, r.height() * 0.42));
             tf.setBold(true);
             g.setFont(tf);
-            g.setPen(QColor("#100A36"));
+            g.setPen(QColor("#1A1A1A"));
             g.drawText(r, Qt::AlignVCenter | Qt::AlignLeft, "  " + b.text);
         } else if (b.isQr) {
             // QR placeholder — deterministic modules from the payload hash
@@ -337,12 +337,12 @@ void LayoutCanvas::paintEvent(QPaintEvent*) {
         g.drawText(QRectF(r.x(), r.bottom() + 1, r.width(), 12), Qt::AlignHCenter, lbl);
 
         if (i != sel_ && multiSel_.contains(i)) {   // 多选中的次级块：细蓝框
-            g.setPen(QPen(QColor("#0BBAEE"), 1.1));
+            g.setPen(QPen(QColor("#D6007E"), 1.1));
             g.setBrush(Qt::NoBrush);
             g.drawRect(r);
         }
         if (i == sel_) {
-            g.setPen(QPen(QColor("#0BBAEE"), 1.6));
+            g.setPen(QPen(QColor("#D6007E"), 1.6));
             g.setBrush(Qt::NoBrush);
             g.drawRect(r);
             QPen dash(QColor(46, 125, 215, 115), 1, Qt::DashLine);
@@ -351,7 +351,7 @@ void LayoutCanvas::paintEvent(QPaintEvent*) {
             if (multiSel_.size() > 1) { /* 群选时不画缩放手柄（InDesign 语义） */ }
             else {
             g.setPen(QPen(Qt::white, 1));
-            g.setBrush(QColor("#0BBAEE"));
+            g.setBrush(QColor("#D6007E"));
             const QPointF c[8] = {
                 r.topLeft(), {r.center().x(), r.top()}, r.topRight(),
                 {r.left(), r.center().y()}, {r.right(), r.center().y()},
@@ -385,7 +385,7 @@ void LayoutCanvas::paintEvent(QPaintEvent*) {
         const QRectF r = blockRectPx(b);
         const double ovPx = b.tileOverlapMm * s;
         const double tw = r.width() / b.tileCols, th = r.height() / b.tileRows;
-        g.setPen(QPen(QColor("#100A36"), 1, Qt::DashLine));
+        g.setPen(QPen(QColor("#1A1A1A"), 1, Qt::DashLine));
         for (int c = 1; c < b.tileCols; ++c)
             g.drawLine(QPointF(r.x() + c * tw, r.y()), QPointF(r.x() + c * tw, r.bottom()));
         for (int rr = 1; rr < b.tileRows; ++rr)
@@ -415,7 +415,7 @@ void LayoutCanvas::paintEvent(QPaintEvent*) {
 
     // 裁切角线（每块四角，打印后裁纸用）
     if (showCropMarks_) {
-        g.setPen(QPen(QColor("#100A36"), 1));
+        g.setPen(QPen(QColor("#1A1A1A"), 1));
         const double L = 4.0 * s, gap = 1.2 * s;   // 4mm 线 · 1.2mm 离空
         for (const auto& b : blocks_) {
             if (b.isText) continue;
@@ -443,7 +443,7 @@ void LayoutCanvas::paintEvent(QPaintEvent*) {
 
     // 文字框拖拽预览（虚线框）
     if (creatingText_ && textDragMm_.isValid()) {
-        g.setPen(QPen(QColor("#0BBAEE"), 1, Qt::DashLine));
+        g.setPen(QPen(QColor("#D6007E"), 1, Qt::DashLine));
         g.setBrush(Qt::NoBrush);
         g.drawRect(QRectF(p.x() + textDragMm_.x() * s, p.y() + textDragMm_.y() * s,
                           textDragMm_.width() * s, textDragMm_.height() * s));
@@ -451,7 +451,7 @@ void LayoutCanvas::paintEvent(QPaintEvent*) {
 
     // 参考线（InDesign 青色，横竖贯穿画布内容区；Cmd+; 显隐）
     if (showGuides_ && (!guidesV_.isEmpty() || !guidesH_.isEmpty())) {
-        g.setPen(QPen(QColor("#0BBAEE"), 1));
+        g.setPen(QPen(QColor("#D6007E"), 1));
         for (double gm : guidesV_) {
             const double x = p.x() + gm * s;
             g.drawLine(QPointF(x, kRuler), QPointF(x, height()));
@@ -468,7 +468,7 @@ void LayoutCanvas::paintEvent(QPaintEvent*) {
             g.setPen(Qt::white);
             const QString txt = QStringLiteral("%1 mm").arg(v, 0, 'f', 1);
             const QRectF tr(cursorPx_.x() + 10, cursorPx_.y() - 22, 74, 17);
-            g.setBrush(QColor("#0BBAEE"));
+            g.setBrush(QColor("#D6007E"));
             g.setPen(Qt::NoPen);
             g.drawRoundedRect(tr, 3, 3);
             g.setPen(Qt::white);
@@ -480,9 +480,9 @@ void LayoutCanvas::paintEvent(QPaintEvent*) {
     if (hasMeasure_) {
         const QPointF a(p.x() + measA_.x() * s, p.y() + measA_.y() * s);
         const QPointF b(p.x() + measB_.x() * s, p.y() + measB_.y() * s);
-        g.setPen(QPen(QColor("#E71655"), 1.4));
+        g.setPen(QPen(QColor("#E31C23"), 1.4));
         g.drawLine(a, b);
-        g.setBrush(QColor("#E71655"));
+        g.setBrush(QColor("#E31C23"));
         g.setPen(Qt::NoPen);
         g.drawEllipse(a, 2.5, 2.5);
         g.drawEllipse(b, 2.5, 2.5);
@@ -500,11 +500,11 @@ void LayoutCanvas::paintEvent(QPaintEvent*) {
     // ── InDesign 式标尺：自适应刻度 · 单位切换 · 光标位置指示 ──
     if (!showRulers_) return;
     g.setPen(Qt::NoPen);
-    g.setBrush(QColor("#F1EFE8"));
+    g.setBrush(QColor("#F5F5F3"));
     g.drawRect(QRectF(kRuler, 0, width() - kRuler, kRuler));
     g.drawRect(QRectF(0, kRuler, kRuler, height() - kRuler));
     g.drawRect(QRectF(0, 0, kRuler, kRuler));
-    g.setPen(QColor("#DDD9CF"));
+    g.setPen(QColor("#E4E4E0"));
     g.drawLine(0, kRuler, width(), kRuler);
     g.drawLine(kRuler, 0, kRuler, height());
 
@@ -533,7 +533,7 @@ void LayoutCanvas::paintEvent(QPaintEvent*) {
             const double x = p.x() + mmPos * s;
             if (x < kRuler || x > width()) continue;
             const bool lab = isLbl(k);
-            g.setPen(lab ? QColor("#8A8779") : QColor("#C9C5B9"));
+            g.setPen(lab ? QColor("#6E6E6A") : QColor("#C9C5B9"));
             g.drawLine(QPointF(x, kRuler - (lab ? 6 : 3)), QPointF(x, kRuler));
             if (lab)
                 g.drawText(QRectF(x + 2, 1, 46, kRuler - 5), Qt::AlignLeft | Qt::AlignBottom,
@@ -549,7 +549,7 @@ void LayoutCanvas::paintEvent(QPaintEvent*) {
             const double y = p.y() + mmPos * s;
             if (y < kRuler || y > height()) continue;
             const bool lab = isLbl(k);
-            g.setPen(lab ? QColor("#8A8779") : QColor("#C9C5B9"));
+            g.setPen(lab ? QColor("#6E6E6A") : QColor("#C9C5B9"));
             g.drawLine(QPointF(kRuler - (lab ? 6 : 3), y), QPointF(kRuler, y));
             if (lab) {
                 g.save();
@@ -563,20 +563,20 @@ void LayoutCanvas::paintEvent(QPaintEvent*) {
 
     // 零位拖动中：十字线跟随光标（InDesign 拖零点的视觉）
     if (draggingOrigin_ && cursorPx_.x() > 0) {
-        g.setPen(QPen(QColor("#8A8779"), 1, Qt::DashLine));
+        g.setPen(QPen(QColor("#6E6E6A"), 1, Qt::DashLine));
         g.drawLine(QPointF(cursorPx_.x(), 0), QPointF(cursorPx_.x(), height()));
         g.drawLine(QPointF(0, cursorPx_.y()), QPointF(width(), cursorPx_.y()));
     }
 
     // 光标位置指示（InDesign 的标尺细线）
     if (cursorPx_.x() > kRuler && cursorPx_.y() > kRuler) {
-        g.setPen(QColor("#E71655"));
+        g.setPen(QColor("#E31C23"));
         g.drawLine(QPointF(cursorPx_.x(), 0), QPointF(cursorPx_.x(), kRuler));
         g.drawLine(QPointF(0, cursorPx_.y()), QPointF(kRuler, cursorPx_.y()));
     }
 
     // 左上角单位标（点击右键换单位）
-    g.setPen(QColor("#8A8779"));
+    g.setPen(QColor("#6E6E6A"));
     g.drawText(QRectF(0, 0, kRuler, kRuler), Qt::AlignCenter,
                unit_ == Unit::MM ? "mm" : unit_ == Unit::CM ? "cm" : "in");
 }
@@ -919,8 +919,8 @@ void LayoutCanvas::startTextEdit(int idx) {
     editor_->setFont(f);
     editor_->setPlainText(blocks_[idx].text);
     editor_->setStyleSheet(
-        "QTextEdit{background:rgba(255,255,255,235);color:#100A36;"
-        "border:1px solid #0BBAEE;border-radius:0;padding:0;}");
+        "QTextEdit{background:rgba(255,255,255,235);color:#1A1A1A;"
+        "border:1px solid #D6007E;border-radius:0;padding:0;}");
     editor_->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     editor_->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     editor_->installEventFilter(this);
@@ -1232,7 +1232,7 @@ class QueueMonitorStrip : public QWidget {
 public:
     explicit QueueMonitorStrip(PrintQueueWidget* queue, QWidget* parent = nullptr)
         : QWidget(parent), queue_(queue) {
-        setStyleSheet("background:#F1EFE8;border-top:1px solid #DDD9CF;");
+        setStyleSheet("background:#F5F5F3;border-top:1px solid #E4E4E0;");
         auto* v = new QVBoxLayout(this);
         v->setContentsMargins(8, 2, 8, 4);
         v->setSpacing(3);
@@ -1243,9 +1243,9 @@ public:
         toggle_->setAutoRaise(true);
         toggle_->setFixedSize(18, 16);
         title_ = new QLabel(QStringLiteral("RIP 队列"));
-        title_->setStyleSheet("font-size:10.5px;font-weight:700;color:#100A36;");
+        title_->setStyleSheet("font-size:10.5px;font-weight:700;color:#1A1A1A;");
         summary_ = new QLabel;
-        summary_->setStyleSheet("font-size:10px;color:#7A776D;");
+        summary_->setStyleSheet("font-size:10px;color:#5E5E5B;");
         head->addWidget(toggle_);
         head->addWidget(title_);
         head->addWidget(summary_);
@@ -1308,16 +1308,16 @@ private:
             const bool fail = j.status == QLatin1String("failed");
             const bool doneS = j.status == QLatin1String("completed");
             const bool printing = j.status == QLatin1String("printing");
-            const char* dot = fail ? "#E71655" : doneS ? "#2F9E6B"
-                             : printing ? "#0BBAEE" : "#C9C5B9";
+            const char* dot = fail ? "#E31C23" : doneS ? "#2F9E6B"
+                             : printing ? "#D6007E" : "#C9C5B9";
             auto* chip = new QLabel(QStringLiteral(
                 "<span style='color:%1'>●</span> %2")
                 .arg(QString::fromLatin1(dot),
                      j.id.left(26).toHtmlEscaped()));
             chip->setStyleSheet(QStringLiteral(
-                "font-size:9.5px;color:#4A4740;background:%1;border:1px solid #DDD9CF;"
+                "font-size:9.5px;color:#3A3A38;background:%1;border:1px solid #E4E4E0;"
                 "border-radius:4px;padding:2px 7px;")
-                .arg(printing ? QStringLiteral("#E7F7FD") : QStringLiteral("#FAFAF7")));
+                .arg(printing ? QStringLiteral("#FCE8F3") : QStringLiteral("#FFFFFF")));
             chip->setToolTip(j.presetName + "\n" + j.status);
             chipLay_->insertWidget(chipLay_->count() - 1, chip);
         };
@@ -1327,7 +1327,7 @@ private:
             addChip(*it);
         if (pending.isEmpty() && done.isEmpty()) {
             auto* empty = new QLabel(QStringLiteral("空 —— 「打印整版」提交作业后在此监控"));
-            empty->setStyleSheet("font-size:9.5px;color:#8A8779;");
+            empty->setStyleSheet("font-size:9.5px;color:#6E6E6A;");
             chipLay_->insertWidget(0, empty);
         }
     }
@@ -1368,13 +1368,13 @@ LayoutWindow::LayoutWindow(QWidget* parent) : QMainWindow(parent) {
     canvasCol->addWidget(canvas_, 1);
     {
         auto* zrow = new QWidget;
-        zrow->setStyleSheet("background:#F1EFE8;border-top:1px solid #DDD9CF;");
+        zrow->setStyleSheet("background:#F5F5F3;border-top:1px solid #E4E4E0;");
         auto* zl = new QHBoxLayout(zrow);
         zl->setContentsMargins(8, 2, 8, 2);
         zl->addStretch();
         auto* zm = iconBtn(ic::Icon::Minus, QStringLiteral("缩小"));
         auto* zv = new QLabel("100%");
-        zv->setStyleSheet("color:#4A4740;font-size:10px;min-width:34px;qproperty-alignment:AlignCenter;");
+        zv->setStyleSheet("color:#3A3A38;font-size:10px;min-width:34px;qproperty-alignment:AlignCenter;");
         auto* zp = iconBtn(ic::Icon::Plus, QStringLiteral("放大"));
         auto* zf = new QPushButton(QStringLiteral("适合"));
         zf->setToolTip(QStringLiteral("整张纸适合窗口"));
@@ -1516,7 +1516,7 @@ void LayoutWindow::buildMenus() {
 QWidget* LayoutWindow::buildToolbar() {
     auto* bar = new QWidget;
     bar->setFixedHeight(34);
-    bar->setStyleSheet("background:#EAE7DE;border-bottom:1px solid #DDD9CF;");
+    bar->setStyleSheet("background:#FFFFFF;border-bottom:1px solid #E4E4E0;");
     auto* h = new QHBoxLayout(bar);
     h->setContentsMargins(6, 0, 6, 0);
     h->setSpacing(2);
@@ -1547,7 +1547,7 @@ QWidget* LayoutWindow::buildToolbar() {
     // ① printer → ② paper → ③ size — the env selectors (user-specified order)
     auto addLbl = [&](const QString& t) {
         auto* l = new QLabel(t);
-        l->setStyleSheet("color:#7A776D;font-size:10px;margin:0 2px;");
+        l->setStyleSheet("color:#5E5E5B;font-size:10px;margin:0 2px;");
         h->addWidget(l);
     };
     addLbl(QStringLiteral("打印机"));
@@ -1585,7 +1585,7 @@ QWidget* LayoutWindow::buildToolbar() {
     auto* envBtn = new QPushButton(QStringLiteral(" 打印环境 / 校准…"));
     envBtn->setIcon(ic::icon(ic::Icon::Settings, QColor(0x1f, 0x5f, 0xa8), 14));
     envBtn->setIconSize(QSize(14, 14));
-    envBtn->setStyleSheet("color:#0A6E8C;background:#E7F7FD;border:1px solid #bcd4f2;"
+    envBtn->setStyleSheet("color:#A8005F;background:#FCE8F3;border:1px solid #F2B8D8;"
                           "border-radius:4px;padding:2px 8px;font-size:10px;");
     connect(envBtn, &QPushButton::clicked, this, &LayoutWindow::openEnvManager);
     h->addWidget(envBtn);
@@ -1608,7 +1608,7 @@ QWidget* LayoutWindow::buildToolbar() {
     print->setIcon(ic::icon(ic::Icon::Printer, QColor(Qt::white), 15));
     print->setIconSize(QSize(15, 15));
     print->setToolTip(QStringLiteral("打印整版 → 送 RIP 队列"));
-    print->setStyleSheet("background:#100A36;color:#FAFAF7;border:none;border-radius:4px;"
+    print->setStyleSheet("background:#1A1A1A;color:#FFFFFF;border:none;border-radius:4px;"
                          "padding:4px 14px;font-weight:600;");
     connect(print, &QPushButton::clicked, this, [this] { submitLayoutToQueue(); });
     h->addWidget(print);
@@ -1621,9 +1621,9 @@ QWidget* LayoutWindow::buildPropBars() {
     propStack_ = new QStackedWidget;
     propStack_->setFixedHeight(30);
     propStack_->setStyleSheet(
-        "QStackedWidget{background:#EAE7DE;border-bottom:1px solid #DDD9CF;}"
+        "QStackedWidget{background:#FFFFFF;border-bottom:1px solid #E4E4E0;}"
         "QDoubleSpinBox,QComboBox{font-size:10px;}"
-        "QLabel{color:#7A776D;font-size:10px;}");
+        "QLabel{color:#5E5E5B;font-size:10px;}");
 
     auto mmSpin = [](double v, double maxV) {
         auto* s = new QDoubleSpinBox;
@@ -1670,7 +1670,7 @@ QWidget* LayoutWindow::buildPropBars() {
         op->setFixedWidth(58);
         h->addWidget(op);
         auto* aa = new QCheckBox(QStringLiteral("自动调整"));
-        aa->setStyleSheet("font-size:10px;color:#7A776D;");
+        aa->setStyleSheet("font-size:10px;color:#5E5E5B;");
         h->addWidget(aa);
         h->addStretch();
         warnChip_ = new QPushButton(QStringLiteral("⚠ 2 警告"));
@@ -1717,7 +1717,7 @@ QWidget* LayoutWindow::buildPropBars() {
         for (auto g : {"⟸", "≡", "⟹", "☰"})
             h->addWidget(glyphBtn(QString::fromUtf8(g), QStringLiteral("段落对齐")));
         auto* tate = new QCheckBox(QStringLiteral("直排内横排"));
-        tate->setStyleSheet("font-size:10px;color:#7A776D;");
+        tate->setStyleSheet("font-size:10px;color:#5E5E5B;");
         h->addWidget(tate);
         h->addStretch();
         propStack_->addWidget(w);
@@ -1741,7 +1741,7 @@ QWidget* LayoutWindow::buildPropBars() {
 QWidget* LayoutWindow::buildToolbox() {
     auto* box = new QWidget;
     box->setFixedWidth(36);
-    box->setStyleSheet("background:#F1EFE8;border-right:1px solid #DDD9CF;"
+    box->setStyleSheet("background:#F5F5F3;border-right:1px solid #E4E4E0;"
                        "QToolButton{font-size:13px;}");
     auto* v = new QVBoxLayout(box);
     v->setContentsMargins(4, 6, 4, 6);
@@ -1751,14 +1751,14 @@ QWidget* LayoutWindow::buildToolbox() {
     const auto sep = [&v] {
         auto* s = new QFrame;
         s->setFixedSize(18, 1);
-        s->setStyleSheet("background:#DDD9CF;border:none;");
+        s->setStyleSheet("background:#E4E4E0;border:none;");
         v->addSpacing(3);
         v->addWidget(s, 0, Qt::AlignHCenter);
         v->addSpacing(3);
     };
     // InDesign 式工具提示：加粗名称 (快捷键) + 灰色说明行；悬停即显
     const auto rich = [](const QString& name, const QString& key, const QString& desc) {
-        return QStringLiteral("<b>%1</b>%2<br/><span style='color:#8A8779'>%3</span>")
+        return QStringLiteral("<b>%1</b>%2<br/><span style='color:#6E6E6A'>%3</span>")
             .arg(name, key.isEmpty() ? QString() : QStringLiteral(" (%1)").arg(key), desc);
     };
     const auto add = [&](ic::Icon glyph, const QString& tip, bool exclusiveTool,
@@ -1926,7 +1926,7 @@ QWidget* LayoutWindow::buildToolbox() {
         auto* alt = new QCheckBox(QStringLiteral("交替旋转 180°（补偿喷头方向色差）"));
         alt->setChecked(blk.tileAlternate);
         auto* sizeLbl = new QLabel;
-        sizeLbl->setStyleSheet("color:#7A776D;");
+        sizeLbl->setStyleSheet("color:#5E5E5B;");
         auto refresh = [&, sizeLbl] {
             const double tw = blk.w / cols->value() + (cols->value() > 1 ? ov->value() : 0);
             const double th = blk.h / rows->value() + (rows->value() > 1 ? ov->value() : 0);
@@ -2000,14 +2000,14 @@ QWidget* LayoutWindow::buildRightPanel() {
     rightTabs_->setFixedWidth(252);
     rightTabs_->setDocumentMode(true);
     rightTabs_->setStyleSheet(
-        "QTabWidget::pane{border:none;border-left:1px solid #DDD9CF;background:#FAFAF7;}"
+        "QTabWidget::pane{border:none;border-left:1px solid #E4E4E0;background:#FFFFFF;}"
         "QTabBar::tab{font-size:10px;padding:5px 10px;}"
         "QLabel{font-size:10px;}");
 
     auto hdLbl = [](const QString& t) {
         auto* l = new QLabel(t);
-        l->setStyleSheet("font-size:9px;font-weight:600;color:#8A8779;background:#F1EFE8;"
-                         "padding:4px 8px;border-bottom:1px solid #EAE7DE;");
+        l->setStyleSheet("font-size:9px;font-weight:600;color:#6E6E6A;background:#F5F5F3;"
+                         "padding:4px 8px;border-bottom:1px solid #FFFFFF;");
         return l;
     };
     auto kvRow = [](const QString& k, QLabel*& vOut, bool warn = false) {
@@ -2015,9 +2015,9 @@ QWidget* LayoutWindow::buildRightPanel() {
         auto* h = new QHBoxLayout(w);
         h->setContentsMargins(10, 2, 10, 2);
         auto* kl = new QLabel(k);
-        kl->setStyleSheet("color:#7A776D;");
+        kl->setStyleSheet("color:#5E5E5B;");
         vOut = new QLabel;
-        vOut->setStyleSheet(warn ? "color:#B58900;font-weight:600;" : "color:#100A36;font-weight:600;");
+        vOut->setStyleSheet(warn ? "color:#B58900;font-weight:600;" : "color:#1A1A1A;font-weight:600;");
         h->addWidget(kl);
         h->addStretch();
         h->addWidget(vOut);
@@ -2049,8 +2049,8 @@ QWidget* LayoutWindow::buildRightPanel() {
             const bool stale = modeState(m.key) != cal::CalibState::FRESH;
             b->setStyleSheet(QStringLiteral(
                 "QPushButton{font-size:10px;border:1px solid %1;border-radius:4px;background:#fff;}"
-                "QPushButton:checked{background:#E7F7FD;border-color:#0BBAEE;color:#0A6E8C;font-weight:600;}")
-                .arg(stale ? "#c0392b" : "#DDD9CF"));
+                "QPushButton:checked{background:#FCE8F3;border-color:#D6007E;color:#A8005F;font-weight:600;}")
+                .arg(stale ? "#c0392b" : "#E4E4E0"));
             if (stale)
                 b->setToolTip(QStringLiteral("线性曲线 %1 天 · 超 1 个月需检查").arg(m.days));
             const QString key = m.key;
@@ -2065,7 +2065,7 @@ QWidget* LayoutWindow::buildRightPanel() {
 
         modeHint_ = new QLabel;
         modeHint_->setWordWrap(true);
-        modeHint_->setStyleSheet("color:#0A6E8C;background:#E7F7FD;border:1px solid #A9E4F7;"
+        modeHint_->setStyleSheet("color:#A8005F;background:#FCE8F3;border:1px solid #F2B8D8;"
                                  "border-radius:4px;padding:5px 7px;font-size:9px;margin:2px 10px;");
         v->addWidget(modeHint_);
 
@@ -2077,7 +2077,7 @@ QWidget* LayoutWindow::buildRightPanel() {
             h->setContentsMargins(10, 1, 10, 1);
             auto* l = new QLabel(name);
             l->setFixedWidth(52);
-            l->setStyleSheet("color:#7A776D;");
+            l->setStyleSheet("color:#5E5E5B;");
             auto* s = new QSlider(Qt::Horizontal);
             s->setRange(0, 100);
             s->setValue(val);
@@ -2091,7 +2091,7 @@ QWidget* LayoutWindow::buildRightPanel() {
             h->setContentsMargins(10, 1, 10, 1);
             auto* l = new QLabel(name);
             l->setFixedWidth(52);
-            l->setStyleSheet("color:#7A776D;");
+            l->setStyleSheet("color:#5E5E5B;");
             h->addWidget(l);
             h->addStretch();
             for (int i = 0; i < opts.size(); ++i) {
@@ -2101,7 +2101,7 @@ QWidget* LayoutWindow::buildRightPanel() {
                 b->setChecked(i == on);
                 b->setFixedHeight(18);
                 b->setStyleSheet("QPushButton{font-size:9px;padding:0 7px;border:1px solid #c4c9d0;background:#fff;}"
-                                 "QPushButton:checked{background:#E7F7FD;color:#0A6E8C;font-weight:600;}");
+                                 "QPushButton:checked{background:#FCE8F3;color:#A8005F;font-weight:600;}");
                 h->addWidget(b);
             }
             return w;
@@ -2109,7 +2109,7 @@ QWidget* LayoutWindow::buildRightPanel() {
         auto hint = [](const QString& t) {
             auto* l = new QLabel(t);
             l->setWordWrap(true);
-            l->setStyleSheet("color:#0A6E8C;background:#E7F7FD;border:1px solid #A9E4F7;"
+            l->setStyleSheet("color:#A8005F;background:#FCE8F3;border:1px solid #F2B8D8;"
                              "border-radius:4px;padding:4px 7px;font-size:9px;margin:2px 10px;");
             return l;
         };
@@ -2143,7 +2143,7 @@ QWidget* LayoutWindow::buildRightPanel() {
             ih->setContentsMargins(10, 1, 10, 1);
             auto* il = new QLabel(QStringLiteral("输出 ICC"));
             il->setFixedWidth(52);
-            il->setStyleSheet("color:#7A776D;");
+            il->setStyleSheet("color:#5E5E5B;");
             auto* ic = new QComboBox;
             ic->addItem(QStringLiteral("PhotoRag_P9500_RGB.icc"));
             ih->addWidget(il);
@@ -2153,7 +2153,7 @@ QWidget* LayoutWindow::buildRightPanel() {
             nh->setContentsMargins(10, 1, 10, 1);
             auto* nl = new QLabel(QStringLiteral("渲染意图"));
             nl->setFixedWidth(52);
-            nl->setStyleSheet("color:#7A776D;");
+            nl->setStyleSheet("color:#5E5E5B;");
             auto* nc = new QComboBox;
             nc->addItems(renderIntentLabels());          // 含色域外处理：视觉保真（默认）/ 色度最近
             nc->setToolTip(renderIntentTooltip());
@@ -2188,7 +2188,7 @@ QWidget* LayoutWindow::buildRightPanel() {
                 h->setContentsMargins(10, 0, 10, 0);
                 auto* l = new QLabel(n);
                 l->setFixedWidth(18);
-                l->setStyleSheet("color:#7A776D;");
+                l->setStyleSheet("color:#5E5E5B;");
                 auto* p = new QProgressBar;
                 p->setRange(0, 100);
                 p->setValue(pct);
@@ -2254,16 +2254,16 @@ QWidget* LayoutWindow::buildRightPanel() {
         for (const auto& r : rows) {
             auto* b = new QPushButton;
             b->setFixedHeight(44);
-            b->setStyleSheet("QPushButton{background:#fff;border:none;border-bottom:1px solid #EAE7DE;text-align:left;}"
-                             "QPushButton:hover{background:#F1EFE8;}");
+            b->setStyleSheet("QPushButton{background:#fff;border:none;border-bottom:1px solid #FFFFFF;text-align:left;}"
+                             "QPushButton:hover{background:#F5F5F3;}");
             auto* bl = new QHBoxLayout(b);
             bl->setContentsMargins(10, 4, 10, 4);
             auto* tcol = new QVBoxLayout;
             tcol->setSpacing(1);
             auto* nm = new QLabel(r.name);
-            nm->setStyleSheet("font-weight:600;color:#100A36;");
+            nm->setStyleSheet("font-weight:600;color:#1A1A1A;");
             auto* sb = new QLabel(r.sub);
-            sb->setStyleSheet("color:#8A8779;font-size:8px;");
+            sb->setStyleSheet("color:#6E6E6A;font-size:8px;");
             tcol->addWidget(nm);
             tcol->addWidget(sb);
             bl->addLayout(tcol);
@@ -2327,7 +2327,7 @@ QWidget* LayoutWindow::buildRightPanel() {
         bh->setContentsMargins(10, 6, 10, 6);
         auto* ignore = new QPushButton(QStringLiteral("忽略并打印"));
         auto* fix = new QPushButton(QStringLiteral("✦ 自动修正"));
-        fix->setStyleSheet("background:#100A36;color:#FAFAF7;border:none;border-radius:4px;padding:3px 10px;");
+        fix->setStyleSheet("background:#1A1A1A;color:#FFFFFF;border:none;border-radius:4px;padding:3px 10px;");
         bh->addWidget(ignore);
         bh->addWidget(fix);
         v->addWidget(btns);
@@ -2352,6 +2352,7 @@ QWidget* LayoutWindow::buildRightPanel() {
         queueWidget_ = new PrintQueueWidget;
         v->addWidget(queueWidget_, 1);
         rightTabs_->addTab(page, QStringLiteral("队列"));
+        queuePage_ = page;
     }
 
     return rightTabs_;
@@ -2362,12 +2363,12 @@ QWidget* LayoutWindow::buildTrafficLight() {
     auto* h = new QHBoxLayout(w);
     h->setContentsMargins(4, 2, 6, 2);
     h->setSpacing(4);
-    w->setStyleSheet("background:#fff;border:1px solid #DDD9CF;border-radius:5px;");
+    w->setStyleSheet("background:#fff;border:1px solid #E4E4E0;border-radius:5px;");
     struct D { const char* c; const char* tip; };
     const D dots[] = {{"#ff5f57", "离线"}, {"#febc2e", "手动开始"}, {"#28c840", "连线（自动）"}};
     auto* lbl = new QLabel(QStringLiteral("手动开始"));
     lbl->setObjectName("tlLbl");
-    lbl->setStyleSheet("font-size:8px;color:#7A776D;border:none;");
+    lbl->setStyleSheet("font-size:8px;color:#5E5E5B;border:none;");
     int i = 0;
     for (const auto& d : dots) {
         auto* b = new QToolButton;
@@ -2379,7 +2380,7 @@ QWidget* LayoutWindow::buildTrafficLight() {
         b->setStyleSheet(QStringLiteral(
             "QToolButton{border-radius:6px;background:%1;border:none;}"
             "QToolButton:!checked{background:%1;}"
-            "QToolButton:checked{border:2px solid #100A36;}").arg(d.c));
+            "QToolButton:checked{border:2px solid #1A1A1A;}").arg(d.c));
         const QString tip = QString::fromUtf8(d.tip);
         connect(b, &QToolButton::clicked, this, [lbl, tip] { lbl->setText(tip); });
         h->addWidget(b);
@@ -2394,7 +2395,7 @@ QWidget* LayoutWindow::buildTrafficLight() {
 QWidget* LayoutWindow::buildJobStrip() {
     auto* bar = new QWidget;
     bar->setFixedHeight(62);
-    bar->setStyleSheet("background:#F1EFE8;border-top:1px solid #DDD9CF;");
+    bar->setStyleSheet("background:#F5F5F3;border-top:1px solid #E4E4E0;");
     auto* h = new QHBoxLayout(bar);
     h->setContentsMargins(8, 5, 8, 5);
     h->setSpacing(6);
@@ -2411,7 +2412,7 @@ QWidget* LayoutWindow::buildJobStrip() {
         b->setText(QString::fromUtf8(thumbs[i].name).left(10));
         b->setStyleSheet(QStringLiteral(
             "QToolButton{background:%1;color:#fff;font-size:7px;border-radius:4px;border:2px solid transparent;}"
-            "QToolButton:checked{border:2px solid #0BBAEE;}").arg(thumbs[i].colour));
+            "QToolButton:checked{border:2px solid #D6007E;}").arg(thumbs[i].colour));
         connect(b, &QToolButton::clicked, this, [this, i] { canvas_->select(i); });
         connect(canvas_, &LayoutCanvas::selectionChanged, b,
                 [b, i](int s) { b->setChecked(s == i); });
@@ -2420,19 +2421,19 @@ QWidget* LayoutWindow::buildJobStrip() {
     auto* add = new QToolButton;
     add->setFixedSize(42, 50);
     add->setText(QStringLiteral("＋\n导入"));
-    add->setStyleSheet("QToolButton{border:1px dashed #b9c2cc;border-radius:4px;color:#0BBAEE;font-size:8px;}");
+    add->setStyleSheet("QToolButton{border:1px dashed #b9c2cc;border-radius:4px;color:#D6007E;font-size:8px;}");
     h->addWidget(add);
     h->addStretch();
     auto* stat = new QLabel(QStringLiteral("5 张 · Photo Rag　|　利用率 <b style='color:#2F9E6B'>81%</b>"));
-    stat->setStyleSheet("font-size:9px;color:#7A776D;");
+    stat->setStyleSheet("font-size:9px;color:#5E5E5B;");
     h->addWidget(stat);
     h->addWidget(buildTrafficLight());
     auto* queueN = new QLabel(QStringLiteral("队列 4"));
-    queueN->setStyleSheet("font-size:9px;color:#7A776D;");
+    queueN->setStyleSheet("font-size:9px;color:#5E5E5B;");
     h->addWidget(queueN);
     auto* print = new QPushButton(QStringLiteral("🖶 打印整版"));
     print->setToolTip(QStringLiteral("打印整版（5 张 · 当前纸张）"));
-    print->setStyleSheet("background:#100A36;color:#FAFAF7;border:none;border-radius:4px;"
+    print->setStyleSheet("background:#1A1A1A;color:#FFFFFF;border:none;border-radius:4px;"
                          "padding:6px 16px;font-weight:600;");
     connect(print, &QPushButton::clicked, this, [this] { submitLayoutToQueue(); });
     h->addWidget(print);
@@ -2443,8 +2444,8 @@ QWidget* LayoutWindow::buildJobStrip() {
 
 void LayoutWindow::buildStatusBar() {
     auto* sb = statusBar();
-    sb->setStyleSheet("QStatusBar{background:#F1EFE8;border-top:1px solid #DDD9CF;font-size:9px;color:#7A776D;}"
-                      "QLabel{font-size:9px;color:#7A776D;}");
+    sb->setStyleSheet("QStatusBar{background:#F5F5F3;border-top:1px solid #E4E4E0;font-size:9px;color:#5E5E5B;}"
+                      "QLabel{font-size:9px;color:#5E5E5B;}");
     auto mk = [&](const QString& t, const QString& dot) {
         auto* l = new QLabel(QStringLiteral("<span style='color:%1'>●</span> %2").arg(dot, t));
         sb->addWidget(l);
@@ -2478,7 +2479,7 @@ void LayoutWindow::onSelectionChanged(int idx) {
         imgHd_->setText(b.name + ".tif");
         imgSize_->setText(QString::fromUtf8(info.size));
         imgIcc_->setText(QString::fromUtf8(info.icc));
-        imgIcc_->setStyleSheet(info.warn ? "color:#B58900;font-weight:600;" : "color:#100A36;font-weight:600;");
+        imgIcc_->setStyleSheet(info.warn ? "color:#B58900;font-weight:600;" : "color:#1A1A1A;font-weight:600;");
         imgDepth_->setText(QString::fromUtf8(info.depth));
         imgDpi_->setText(QString::fromUtf8(info.dpi));
         // reflect this image's mode in the 5-button group
@@ -2650,6 +2651,63 @@ void LayoutWindow::runActionForShot(const QString& action) {
     }
 }
 
+// ---- ChrozaShell 集成 ---------------------------------------------------------
+
+QString LayoutWindow::currentPaper() const {
+    return paperCombo_ ? paperCombo_->currentText() : QStringLiteral("Photo Rag");
+}
+
+PrintQueueWidget* LayoutWindow::detachQueueWidget() {
+    if (!queueWidget_ || !queuePage_) return nullptr;
+    PrintQueueWidget* q = queueWidget_;
+    const int idx = rightTabs_ ? rightTabs_->indexOf(queuePage_) : -1;
+    if (idx >= 0) rightTabs_->removeTab(idx);
+    q->setParent(nullptr);          // 调用方把它放进作业中心的布局
+    queuePage_->deleteLater();
+    queuePage_ = nullptr;
+    return q;
+}
+
+void LayoutWindow::runCommand(const QString& cmd) {
+    auto own = [](QWidget* w) { w->setAttribute(Qt::WA_DeleteOnClose); w->show(); };
+    if      (cmd == QLatin1String("import")) {
+        QFileDialog::getOpenFileNames(this, QStringLiteral("导入图片"), {},
+                                      QStringLiteral("图像 (*.tif *.tiff *.psd *.png *.jpg)"));
+    }
+    else if (cmd == QLatin1String("nest"))      runAutoNest();
+    else if (cmd == QLatin1String("submit"))    submitLayoutToQueue();
+    else if (cmd == QLatin1String("cost"))      openJobCostDialog();
+    else if (cmd == QLatin1String("marks"))     canvas_->toggleCropMarks();
+    else if (cmd == QLatin1String("grid"))      canvas_->toggleGrid();
+    else if (cmd == QLatin1String("rulers"))    canvas_->toggleRulers();
+    else if (cmd == QLatin1String("guides"))    canvas_->toggleGuides();
+    else if (cmd == QLatin1String("fit"))       canvas_->zoomFit();
+    else if (cmd == QLatin1String("zoomin"))    canvas_->zoomBy(+10);
+    else if (cmd == QLatin1String("zoomout"))   canvas_->zoomBy(-10);
+    else if (cmd == QLatin1String("rotate"))    canvas_->rotateSelected90();
+    else if (cmd == QLatin1String("duplicate")) canvas_->duplicateSelected();
+    else if (cmd == QLatin1String("delete"))    canvas_->deleteSelected();
+    else if (cmd == QLatin1String("align-left"))    canvas_->alignSelected(LayoutCanvas::Align::Left);
+    else if (cmd == QLatin1String("align-hcenter")) canvas_->alignSelected(LayoutCanvas::Align::HCenter);
+    else if (cmd == QLatin1String("align-top"))     canvas_->alignSelected(LayoutCanvas::Align::Top);
+    else if (cmd == QLatin1String("panel")) { if (rightPanelW_) rightPanelW_->setVisible(!rightPanelW_->isVisible()); }
+    else if (cmd == QLatin1String("env"))       openEnvManager();
+    else if (cmd == QLatin1String("til"))       own(new TILWizardDialog(currentPaper(), this));
+    else if (cmd == QLatin1String("lin"))       own(new LinearizationDialog(currentPaper(), {}, this));
+    else if (cmd == QLatin1String("g7rgb"))     own(new G7RgbDialog(currentPaper(), this));
+    else if (cmd == QLatin1String("oogab"))     own(new OogCompareDialog(this));
+    else if (cmd == QLatin1String("spotlib"))   own(new SpotLibraryDialog(this));
+    else if (cmd == QLatin1String("spottuner")) own(new VisualSpotTunerDialog(this));
+    else if (cmd == QLatin1String("recal")) {
+        auto* dlg = new RecalibrationDialog(this);
+        connect(dlg, &RecalibrationDialog::applied, this, [this] {
+            statusBar()->showMessage(QStringLiteral("再校准已应用：只更新了线性化，特性文件未变"), 8000);
+        });
+        own(dlg);
+    }
+    else if (cmd == QLatin1String("about")) { AboutDialog dlg(this); dlg.exec(); }
+}
+
 // ---- real-module wiring -----------------------------------------------------
 
 void LayoutWindow::submitLayoutToQueue() {
@@ -2744,14 +2802,14 @@ void LayoutWindow::openJobCostDialog() {
 
     auto* totals = new QLabel;
     totals->setStyleSheet(
-        "background:#E7F7FD;border:1px solid #A9E4F7;border-radius:6px;"
-        "padding:9px 12px;font-size:12.5px;color:#100A36;");
+        "background:#FCE8F3;border:1px solid #F2B8D8;border-radius:6px;"
+        "padding:9px 12px;font-size:12.5px;color:#1A1A1A;");
     totals->setWordWrap(true);
     v->addWidget(totals);
     auto* note = new QLabel(QStringLiteral(
         "估算口径：覆盖率按 75% 计；单黑/黑+灰按彩色基准的 50%/70%；"
         "介质长度 = 内容最低点 + 20mm 收纸边 × 整卷宽计价。正式版由 RIP 光栅统计替换。"));
-    note->setStyleSheet("font-size:10.5px;color:#8A8779;");
+    note->setStyleSheet("font-size:10.5px;color:#6E6E6A;");
     note->setWordWrap(true);
     v->addWidget(note);
 

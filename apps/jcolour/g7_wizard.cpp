@@ -34,7 +34,7 @@ struct G7Wizard::Held {
 };
 
 namespace {
-constexpr const char* kAccent = "#2e7dd7";
+constexpr const char* kAccent = "#D6007E";
 constexpr double kTolerance = 1.5;   // gray ΔE target for B&W G7+
 
 QString badgeStyle(const QString& bg, const QString& fg) {
@@ -223,7 +223,7 @@ void G7Wizard::runMeasurement() {
         case cal::G7ComplianceChecker::ComplianceLevel::Perfect:
             bg = "#1d6b39"; text = QStringLiteral("PERFECT · 完美達標"); break;
         case cal::G7ComplianceChecker::ComplianceLevel::Acceptable:
-            bg = "#2e7dd7"; text = QStringLiteral("ACCEPTABLE · 合格"); break;
+            bg = "#D6007E"; text = QStringLiteral("ACCEPTABLE · 合格"); break;
         case cal::G7ComplianceChecker::ComplianceLevel::Warning:
             bg = "#b8860b"; text = QStringLiteral("WARNING · 警告"); break;
         case cal::G7ComplianceChecker::ComplianceLevel::Failed:

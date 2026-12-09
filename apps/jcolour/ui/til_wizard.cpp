@@ -67,7 +67,7 @@ TILWizardDialog::TILWizardDialog(const QString& paperName, QWidget* parent)
     // ── 第 1 步：单通道墨限（Fiery「Ink Limit per Channel」）──
     auto* chRow = new QHBoxLayout;
     auto* chHead = new QLabel(QStringLiteral("第 1 步 · 单通道墨限"));
-    chHead->setStyleSheet("font-weight:700;color:#100A36;");
+    chHead->setStyleSheet("font-weight:700;color:#1A1A1A;");
     chRow->addWidget(chHead);
     static const char* chName[4] = {"C", "M", "Y", "K"};
     for (int i = 0; i < 4; ++i) {
@@ -81,10 +81,10 @@ TILWizardDialog::TILWizardDialog(const QString& paperName, QWidget* parent)
                 [this] { syncRangeToChannels(); });
     }
     chSum_ = new QLabel;
-    chSum_->setStyleSheet("font-family:Menlo,monospace;font-weight:700;color:#0A6E8C;");
+    chSum_->setStyleSheet("font-family:Menlo,monospace;font-weight:700;color:#A8005F;");
     chRow->addWidget(chSum_);
     auto* chHint = new QLabel(QStringLiteral("（打单通道渐变靶取最大色度/密度点；很多介质 ~50–80% 即达 Dmax）"));
-    chHint->setStyleSheet("font-size:10.5px;color:#8A8779;");
+    chHint->setStyleSheet("font-size:10.5px;color:#6E6E6A;");
     chRow->addWidget(chHint);
     chRow->addStretch();
     v->addLayout(chRow);
@@ -94,7 +94,7 @@ TILWizardDialog::TILWizardDialog(const QString& paperName, QWidget* parent)
     v->addWidget(chSource_);
 
     auto* step2Head = new QLabel(QStringLiteral("第 2 步 · 总墨 TIL 靶"));
-    step2Head->setStyleSheet("font-weight:700;color:#100A36;");
+    step2Head->setStyleSheet("font-weight:700;color:#1A1A1A;");
     v->addWidget(step2Head);
 
     auto* row = new QHBoxLayout;
@@ -133,8 +133,8 @@ TILWizardDialog::TILWizardDialog(const QString& paperName, QWidget* parent)
     verdict_ = new QLabel(QStringLiteral("测量后在此给出建议 TIL。"));
     verdict_->setWordWrap(true);
     verdict_->setStyleSheet(
-        "background:#E7F7FD;border:1px solid #A9E4F7;border-radius:6px;"
-        "padding:9px 12px;color:#100A36;");
+        "background:#FCE8F3;border:1px solid #F2B8D8;border-radius:6px;"
+        "padding:9px 12px;color:#1A1A1A;");
     v->addWidget(verdict_);
 
     auto* btns = new QHBoxLayout;

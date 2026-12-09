@@ -5,6 +5,7 @@
 #include "splash_screen.h"
 #include "ui/print_env_manager.h"
 #include "ui/layout_window.h"
+#include "ui/chroza_shell.h"
 #include <QApplication>
 #include <QThread>
 #include <QPushButton>
@@ -12,6 +13,8 @@
 #include <QTimer>
 #include <QPixmap>
 #include <QDialog>
+
+#include <memory>
 
 int main(int argc, char* argv[]) {
     QApplication app(argc, argv);
@@ -52,11 +55,27 @@ int main(int argc, char* argv[]) {
 
     // New CorelDraw/ErgoSoft-style shell is the default; the previous
     // sidebar shell stays reachable via JCOLOUR_CLASSIC=1 during migration.
-    const bool classic = qEnvironmentVariableIntValue("JCOLOUR_CLASSIC") == 1;
-    MainWindow classicWindow;
-    jcolour::ui::LayoutWindow layoutWindow;
-    QWidget& window = classic ? static_cast<QWidget&>(classicWindow)
-                              : static_cast<QWidget&>(layoutWindow);
+    // 默认：ChrozaShell（Chroza VI 外壳：作业中心 / 作业编排 / 打印环境 / 生产与成本）。
+    // JCOLOUR_LAYOUT=1 只开原来的拼版窗口；JCOLOUR_CLASSIC=1 开经典界面。
+    const bool classic    = qEnvironmentVariableIntValue("JCOLOUR_CLASSIC") == 1;
+    const bool layoutOnly = qEnvironmentVariableIntValue("JCOLOUR_LAYOUT") == 1;
+    std::unique_ptr<MainWindow>                classicWindow;
+    std::unique_ptr<jcolour::ui::LayoutWindow> layoutStandalone;
+    std::unique_ptr<jcolour::ui::ChrozaShell>  shell;
+    QWidget* windowPtr = nullptr;
+    jcolour::ui::LayoutWindow* layout = nullptr;
+    if (classic) {
+        classicWindow = std::make_unique<MainWindow>();
+        windowPtr = classicWindow.get();
+    } else if (layoutOnly) {
+        layoutStandalone = std::make_unique<jcolour::ui::LayoutWindow>();
+        windowPtr = layout = layoutStandalone.get();
+    } else {
+        shell = std::make_unique<jcolour::ui::ChrozaShell>();
+        windowPtr = shell.get();
+        layout = shell->composer();
+    }
+    QWidget& window = *windowPtr;
     splash.setStatus(QStringLiteral("Ready."), 100);
     QThread::msleep(120);
 
@@ -80,11 +99,13 @@ int main(int argc, char* argv[]) {
             });
             return app.exec();
         }
-        if (classic && page != 0) classicWindow.selectPageForShot(page);
-        if (!classic) {
+        if (classic && page != 0) classicWindow->selectPageForShot(page);
+        if (shell && qEnvironmentVariableIsSet("JCOLOUR_SHOT_MODULE"))   // 0..3 = 外壳模块
+            shell->setModule(qEnvironmentVariableIntValue("JCOLOUR_SHOT_MODULE"));
+        if (layout) {
             const QString act = qEnvironmentVariable("JCOLOUR_SHOT_ACTION");
-            if (!act.isEmpty()) layoutWindow.runActionForShot(act);
-            layoutWindow.selectTabForShot(qEnvironmentVariableIntValue("JCOLOUR_SHOT_TAB"));
+            if (!act.isEmpty()) layout->runActionForShot(act);
+            layout->selectTabForShot(qEnvironmentVariableIntValue("JCOLOUR_SHOT_TAB"));
         }
         QTimer::singleShot(1400, [&] {
             // an action may have opened a dialog — prefer grabbing it

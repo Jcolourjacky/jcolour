@@ -295,7 +295,7 @@ HoneycombSpotDialog::HoneycombSpotDialog(QWidget* parent)
 
     auto* applyBtn = new QPushButton("Apply Correction");
     applyBtn->setDefault(true);
-    applyBtn->setStyleSheet("background-color: #0078d4; color: #1f1f1f; padding: 6px 20px;");
+    applyBtn->setStyleSheet("background-color: #D6007E; color: #1f1f1f; padding: 6px 20px;");
     connect(applyBtn, &QPushButton::clicked, this, &HoneycombSpotDialog::onApply);
     buttonLayout->addWidget(applyBtn);
 

@@ -37,7 +37,7 @@
 namespace jcolour {
 
 namespace {
-constexpr const char* kAccent = "#0BBAEE";
+constexpr const char* kAccent = "#D6007E";
 
 struct StepDef { const char* title; const char* lead; const char* action; };
 const StepDef kStepDefs[] = {
@@ -64,12 +64,12 @@ const StepDef kStepDefs[] = {
 
 // edit-control style shared by the input panels.
 const char* kEdit =
-    "QLineEdit,QComboBox{border:1px solid #DDD9CF;border-radius:7px;padding:7px 10px;"
-    "font-size:12.5px;background:#fff;color:#100A36;}";
+    "QLineEdit,QComboBox{border:1px solid #E4E4E0;border-radius:7px;padding:7px 10px;"
+    "font-size:12.5px;background:#fff;color:#1A1A1A;}";
 
 QLabel* fieldLabel(const QString& t) {
     auto* l = new QLabel(t);
-    l->setStyleSheet("font-size:12px;font-weight:600;color:#4A4740;background:transparent;");
+    l->setStyleSheet("font-size:12px;font-weight:600;color:#3A3A38;background:transparent;");
     return l;
 }
 }  // namespace
@@ -85,9 +85,9 @@ CalibrationStepper::CalibrationStepper(QWidget* parent) : QWidget(parent) {
     stepList_->setFixedWidth(258);
     stepList_->setFocusPolicy(Qt::NoFocus);
     stepList_->setStyleSheet(
-        "QListWidget{background:#FAFAF7;border:none;border-right:1px solid #DDD9CF;padding:12px 8px;}"
-        "QListWidget::item{padding:11px 9px;border-radius:8px;color:#4A4740;}"
-        "QListWidget::item:selected{background:#E7F7FD;color:#0A6E8C;}");
+        "QListWidget{background:#FFFFFF;border:none;border-right:1px solid #E4E4E0;padding:12px 8px;}"
+        "QListWidget::item{padding:11px 9px;border-radius:8px;color:#3A3A38;}"
+        "QListWidget::item:selected{background:#FCE8F3;color:#A8005F;}");
     connect(stepList_, &QListWidget::currentRowChanged, this, [this](int r) {
         if (r < 0) return;
         QString why;
@@ -119,10 +119,10 @@ CalibrationStepper::CalibrationStepper(QWidget* parent) : QWidget(parent) {
     rl->addSpacing(10);
 
     title_ = new QLabel;
-    title_->setStyleSheet("font-size:20px;font-weight:700;color:#100A36;background:transparent;");
+    title_->setStyleSheet("font-size:20px;font-weight:700;color:#1A1A1A;background:transparent;");
     lead_ = new QLabel;
     lead_->setWordWrap(true);
-    lead_->setStyleSheet("font-size:13px;color:#8A8779;background:transparent;");
+    lead_->setStyleSheet("font-size:13px;color:#6E6E6A;background:transparent;");
     rl->addWidget(title_);
     rl->addSpacing(5);
     rl->addWidget(lead_);
@@ -186,7 +186,7 @@ CalibrationStepper::CalibrationStepper(QWidget* parent) : QWidget(parent) {
                                 "Calibrite ColorChecker Studio"});
         l->addWidget(deviceCombo_);
         auto* hint = new QLabel(QStringLiteral("自動校準時用它讀數（量墨量、線性化、G7）。"));
-        hint->setStyleSheet("font-size:12px;color:#8A8779;background:transparent;");
+        hint->setStyleSheet("font-size:12px;color:#6E6E6A;background:transparent;");
         l->addWidget(hint);
         l->addStretch();
         panels_->addWidget(w);
@@ -199,7 +199,7 @@ CalibrationStepper::CalibrationStepper(QWidget* parent) : QWidget(parent) {
         actionBtn_ = new QPushButton;
         actionBtn_->setCursor(Qt::PointingHandCursor);
         actionBtn_->setStyleSheet(
-            "QPushButton{background:#100A36;color:#FAFAF7;border:none;border-radius:8px;"
+            "QPushButton{background:#1A1A1A;color:#FFFFFF;border:none;border-radius:8px;"
             "padding:10px 18px;font-size:13px;font-weight:600;}");
         connect(actionBtn_, &QPushButton::clicked, this, &CalibrationStepper::doStepAction);
         result_ = new QLabel;
@@ -382,7 +382,7 @@ void CalibrationStepper::doStepAction() {
                 "3. 輸入實測值，系統算出走紙補償。\n"
                 "4. 目視檢查色條 / 灰塊均勻度 / 噴頭垂直線 / 進紙水平線。"));
             intro->setWordWrap(true);
-            intro->setStyleSheet("font-size:12.5px;color:#4A4740;");
+            intro->setStyleSheet("font-size:12.5px;color:#3A3A38;");
             dl->addWidget(intro);
 
             auto* printBtn = new QPushButton(QStringLiteral("  列印 GMG 測試圖（280mm）"));
@@ -414,7 +414,7 @@ void CalibrationStepper::doStepAction() {
             auto* spin = new QDoubleSpinBox;
             spin->setRange(270.0, 290.0); spin->setDecimals(2); spin->setSingleStep(0.25);
             spin->setValue(jcolour::paperfeed::kReferenceMm); spin->setSuffix(" mm");
-            spin->setStyleSheet("QDoubleSpinBox{border:1px solid #DDD9CF;border-radius:7px;"
+            spin->setStyleSheet("QDoubleSpinBox{border:1px solid #E4E4E0;border-radius:7px;"
                                 "padding:6px 8px;font-size:13px;background:#fff;}");
             mform->addRow(QStringLiteral("實測標尺長度"), spin);
             dl->addLayout(mform);
@@ -431,7 +431,7 @@ void CalibrationStepper::doStepAction() {
 
             auto* qc = new QCheckBox(QStringLiteral(
                 "目視檢查通過：四條色塊一致 · CMY 灰無條紋/色偏 · 垂直線(噴頭)與水平線(進紙)清晰無干涉紋"));
-            qc->setStyleSheet("font-size:12px;color:#4A4740;");
+            qc->setStyleSheet("font-size:12px;color:#3A3A38;");
             dl->addWidget(qc);
 
             dl->addStretch();
@@ -529,7 +529,7 @@ void CalibrationStepper::doStepAction() {
                 auto* done = new QPushButton(QStringLiteral("測量完成，繼續自動校準 ►"));
                 done->setEnabled(mw->complete());
                 done->setStyleSheet(
-                    "QPushButton{background:#0BBAEE;color:#fff;border:none;border-radius:7px;"
+                    "QPushButton{background:#D6007E;color:#fff;border:none;border-radius:7px;"
                     "padding:9px 16px;font-size:12.5px;font-weight:600;}"
                     "QPushButton:disabled{background:#b8c4d0;}");
                 connect(mw, &MeasureWidget::completed, done, [done] { done->setEnabled(true); });

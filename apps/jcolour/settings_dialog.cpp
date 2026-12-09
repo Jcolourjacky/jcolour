@@ -22,9 +22,8 @@ SettingsDialog::SettingsDialog(QWidget* parent)
     auto* langRow = new QHBoxLayout;
     langRow->addWidget(new QLabel(TR("Language") + ":"));
     languageCombo_ = new QComboBox;
-    languageCombo_->addItems({TR("English"), TR("简体中文")});
-    languageCombo_->setCurrentIndex(
-        Translator::instance().language() == Translator::Language::English ? 0 : 1);
+    languageCombo_->addItems({TR("English"), TR("简体中文"), TR("繁體中文")});
+    languageCombo_->setCurrentIndex(static_cast<int>(Translator::instance().language()));
     langRow->addWidget(languageCombo_);
     langRow->addStretch();
     lay->addLayout(langRow);
@@ -41,9 +40,7 @@ SettingsDialog::SettingsDialog(QWidget* parent)
     lay->addLayout(btnRow);
 
     connect(okBtn, &QPushButton::clicked, this, [this] {
-        auto lang = languageCombo_->currentIndex() == 0
-                        ? Translator::Language::English
-                        : Translator::Language::Chinese;
+        auto lang = static_cast<Translator::Language>(languageCombo_->currentIndex());
         Translator::instance().setLanguage(lang);
         accept();
     });

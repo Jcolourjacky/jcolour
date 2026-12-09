@@ -195,6 +195,16 @@ public:
     // Screenshot/automation helper: "submit" = 打印整版, "nest" = 自动拼版.
     void runActionForShot(const QString& action);
 
+    // ChrozaShell 集成：功能区（Ribbon）按钮调用的命令，与菜单同一套实现。
+    // 命令：import · nest · submit · cost · marks · grid · rulers · guides · fit · zoomin · zoomout ·
+    //       rotate · duplicate · delete · align-left · align-hcenter · align-top · panel ·
+    //       env · til · recal · lin · g7rgb · spottuner · spotlib · oogab · about
+    void runCommand(const QString& cmd);
+    // 把内嵌的 RIP 队列组件从右侧「队列」页取出，交给作业中心（JobCenter）页显示；
+    // 底部队列监控条仍指向同一个组件。只能取一次，之后返回 nullptr。
+    PrintQueueWidget* detachQueueWidget();
+    QString currentPaper() const;
+
 private:
     // builders
     void buildMenus();
@@ -228,6 +238,7 @@ private:
     QStackedWidget* propStack_  = nullptr;     // 0 = object row, 1 = text row
     QTabWidget*    rightTabs_   = nullptr;
     PrintQueueWidget* queueWidget_ = nullptr;  // the real queue module, embedded
+    QWidget*       queuePage_   = nullptr;     // 右侧「队列」页（detachQueueWidget 后移除）
     QToolButton*   selectToolBtn_ = nullptr;   // toolbox 选择 (revert target)
 
     // toolbar combos

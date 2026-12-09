@@ -43,7 +43,7 @@ AboutDialog::AboutDialog(QWidget* parent) : QDialog(parent) {
             "<p>摄影师自打印工作站 · Epson SureColor P 系列 · macOS</p>"
             "<p>建档前先做每通道墨限与线性化、总墨量 TIL（SmartProfiler 式）；"
             "色域外映射可选视觉保真 / 色度最近；换纸 / 换墨批次后可只做再校准。</p>"
-            "<p style='color:#7A776D'>Qt %2 · Little CMS %3 · 第三方组件见「软件物料清单」与「第三方声明」。</p>")
+            "<p style='color:#5E5E5B'>Qt %2 · Little CMS %3 · 第三方组件见「软件物料清单」与「第三方声明」。</p>")
             .arg(info.appVersion, QString::fromLatin1(qVersion()),
                  comps.size() > 1 ? comps[1].version : QString()));
         t->setWordWrap(true);
@@ -60,7 +60,7 @@ AboutDialog::AboutDialog(QWidget* parent) : QDialog(parent) {
         auto* hint = new QLabel(QStringLiteral(
             "软件物料清单（SBOM）：版本为运行时实际加载的库所报告；可导出 CycloneDX 1.5 JSON 供企业合规审查。"));
         hint->setWordWrap(true);
-        hint->setStyleSheet("color:#7A776D;");
+        hint->setStyleSheet("color:#5E5E5B;");
         l->addWidget(hint);
         auto* table = new QTableWidget(comps.size(), 5);
         table->setHorizontalHeaderLabels({QStringLiteral("组件"), QStringLiteral("版本"), QStringLiteral("许可证"),

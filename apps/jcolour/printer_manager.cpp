@@ -76,8 +76,8 @@ protected:
         QFont f = g.font(); f.setPointSizeF(8); g.setFont(f);
         for (int i = 0; i < 12; ++i) {
             const QRectF cell(i * bw + 2, 0, bw - 4, height() - 14.0);
-            g.setPen(QPen(QColor("#DDD9CF"), 1));
-            g.setBrush(QColor("#F1EFE8"));
+            g.setPen(QPen(QColor("#E4E4E0"), 1));
+            g.setBrush(QColor("#F5F5F3"));
             g.drawRect(cell);
             if (levels_[i] >= 0) {
                 const double h = cell.height() * qBound(0, levels_[i], 100) / 100.0;
@@ -85,12 +85,12 @@ protected:
                 g.setBrush(QColor(ch[i].c));
                 g.drawRect(QRectF(cell.x(), cell.bottom() - h, cell.width(), h));
                 if (levels_[i] <= 10) {                 // 低墨警示
-                    g.setPen(QPen(QColor("#E71655"), 1.5));
+                    g.setPen(QPen(QColor("#E31C23"), 1.5));
                     g.setBrush(Qt::NoBrush);
                     g.drawRect(cell);
                 }
             }
-            g.setPen(QColor("#7A776D"));
+            g.setPen(QColor("#5E5E5B"));
             g.drawText(QRectF(i * bw, height() - 13.0, bw, 12), Qt::AlignCenter,
                        QString::fromLatin1(ch[i].n));
         }

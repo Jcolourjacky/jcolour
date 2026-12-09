@@ -13,8 +13,8 @@ namespace jcolour {
 namespace {
 
 // ---- Style A · Mirage 專業淺色 palette --------------------------------
-constexpr const char* kAccent     = "#2e7dd7";
-constexpr const char* kAccentSoft = "#eaf2fc";
+constexpr const char* kAccent     = "#D6007E";
+constexpr const char* kAccentSoft = "#FCE8F3";
 constexpr const char* kCard       = "#ffffff";
 constexpr const char* kCardHover  = "#f4f8fd";
 constexpr const char* kBorder     = "#d2d5d9";

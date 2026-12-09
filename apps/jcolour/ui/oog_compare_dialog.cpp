@@ -88,7 +88,7 @@ OogCompareDialog::OogCompareDialog(QWidget* parent) : QDialog(parent) {
     auto* testBtn = new QPushButton(QStringLiteral("内置测试图（ProPhoto 饱和渐变）"));
     auto* iccBtn = new QPushButton(QStringLiteral("打印机 ICC…"));
     srcInfo_ = new QLabel;
-    srcInfo_->setStyleSheet("color:#7A776D;font-size:11px;");
+    srcInfo_->setStyleSheet("color:#5E5E5B;font-size:11px;");
     for (auto* b : {loadBtn, testBtn, iccBtn}) bar->addWidget(b);
     bar->addWidget(srcInfo_, 1);
     v->addLayout(bar);
@@ -102,7 +102,7 @@ OogCompareDialog::OogCompareDialog(QWidget* parent) : QDialog(parent) {
 
     stats_ = new QLabel;
     stats_->setWordWrap(true);
-    stats_->setStyleSheet("background:#E7F7FD;border:1px solid #A9E4F7;border-radius:6px;padding:8px 12px;color:#100A36;");
+    stats_->setStyleSheet("background:#FCE8F3;border:1px solid #F2B8D8;border-radius:6px;padding:8px 12px;color:#1A1A1A;");
     v->addWidget(stats_);
 
     auto* btns = new QHBoxLayout;

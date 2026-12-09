@@ -169,7 +169,7 @@ public:
         g.setRenderHint(QPainter::Antialiasing);
         // 行字母 / 列数字（用于打印后纸上定位）
         QFont lf = g.font(); lf.setPointSizeF(std::max(7.0, s * 0.28)); g.setFont(lf);
-        g.setPen(QColor("#100A36"));
+        g.setPen(QColor("#1A1A1A"));
         QSet<int> doneRow, doneCol;
         for (const auto& p : patches) {
             if (!showClipped && p.clipped) continue;
@@ -211,7 +211,7 @@ public:
             }
             g.drawPath(path);
             if (i == selected) {
-                g.setPen(QPen(QColor("#100A36"), std::max(1.6, s * 0.06)));
+                g.setPen(QPen(QColor("#1A1A1A"), std::max(1.6, s * 0.06)));
                 g.setBrush(Qt::NoBrush);
                 g.drawPath(path);
             }
@@ -224,7 +224,7 @@ signals:
 protected:
     void paintEvent(QPaintEvent*) override {
         QPainter g(this);
-        g.fillRect(rect(), QColor("#FAFAF7"));
+        g.fillRect(rect(), QColor("#FFFFFF"));
         render(g, rect().adjusted(8, 8, -8, -8));
     }
     void mousePressEvent(QMouseEvent* e) override {
@@ -267,7 +267,7 @@ public:
         setFixedSize(150, 140);
     }
     QColor centerColor = QColor("#6FA8DC");
-    QVector<QColor> dirColors = {QColor("#0A7FD4"), QColor("#E71655"), QColor("#FADA15"),
+    QVector<QColor> dirColors = {QColor("#0A7FD4"), QColor("#E31C23"), QColor("#FADA15"),
                                  QColor("#8FD8F2"), QColor("#F2A9CF"), QColor("#EFE58A")};
 protected:
     void paintEvent(QPaintEvent*) override {
@@ -300,7 +300,7 @@ protected:
             tri.closeSubpath();
             g.setBrush(dirColors[i]);
             g.drawPath(tri);
-            g.setPen(QColor("#100A36"));
+            g.setPen(QColor("#1A1A1A"));
             g.drawText(QRectF(c.x() + (T + 8) * std::cos(am) - 8,
                               c.y() + (T + 8) * std::sin(am) - 8, 16, 16),
                        Qt::AlignCenter, QString::number(i + 1));
@@ -332,14 +332,14 @@ VisualSpotTunerDialog::VisualSpotTunerDialog(QWidget* parent) : QDialog(parent) 
     labL_ = new QLabel("—"); labA_ = new QLabel("—"); labB_ = new QLabel("—");
     for (auto* l : {labL_, labA_, labB_}) {
         l->setStyleSheet("font-family:Menlo,monospace;background:#fff;"
-                         "border:1px solid #DDD9CF;border-radius:4px;padding:3px 8px;");
+                         "border:1px solid #E4E4E0;border-radius:4px;padding:3px 8px;");
         l->setMinimumWidth(58);
     }
     labRow->addWidget(new QLabel("L")); labRow->addWidget(labL_);
     labRow->addWidget(new QLabel("a")); labRow->addWidget(labA_);
     labRow->addWidget(new QLabel("b")); labRow->addWidget(labB_);
     measSrc_ = new QLabel(QStringLiteral("屏幕近似"));
-    measSrc_->setStyleSheet("font-size:10px;color:#8A8779;");
+    measSrc_->setStyleSheet("font-size:10px;color:#6E6E6A;");
     labRow->addWidget(measSrc_);
     labRow->addStretch();
     form->addRow(QStringLiteral("当前 Lab"), labRow);
@@ -356,7 +356,7 @@ VisualSpotTunerDialog::VisualSpotTunerDialog(QWidget* parent) : QDialog(parent) 
     tgtRow->addWidget(new QLabel("a")); tgtRow->addWidget(tgtA_);
     tgtRow->addWidget(new QLabel("b")); tgtRow->addWidget(tgtB_);
     deltaE_ = new QLabel("ΔE00 —");
-    deltaE_->setStyleSheet("font-family:Menlo,monospace;font-weight:700;color:#100A36;");
+    deltaE_->setStyleSheet("font-family:Menlo,monospace;font-weight:700;color:#1A1A1A;");
     tgtRow->addWidget(deltaE_);
     tgtRow->addStretch();
     form->addRow(QStringLiteral("目标 Lab"), tgtRow);
@@ -381,7 +381,7 @@ VisualSpotTunerDialog::VisualSpotTunerDialog(QWidget* parent) : QDialog(parent) 
 
     // 方向表：6 行 [通道] [步长]
     auto* dirHead = new QLabel(QStringLiteral("方向　　通道　　　　　　步长"));
-    dirHead->setStyleSheet("font-weight:600;color:#4A4740;");
+    dirHead->setStyleSheet("font-weight:600;color:#3A3A38;");
     left->addWidget(dirHead);
     static const int defaultChannel[] = {0, 1, 2, 3, 4, 5};
     static const char* defaultStep[]  = {"10%", "10%", "10%", "10%", "5%", "5%"};

@@ -8,7 +8,7 @@
 namespace jcolour {
 
 namespace {
-constexpr const char* kAccent = "#2e7dd7";
+constexpr const char* kAccent = "#D6007E";
 const char* dotColor(bool ok, bool warn = false) {
     return ok ? "#2f8c4f" : (warn ? "#c98a17" : "#c0392b");
 }
