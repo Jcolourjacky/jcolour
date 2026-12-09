@@ -6,10 +6,19 @@
 #include "page_history.h"
 #include "page_ink_management.h"
 #include "page_measurement_devices.h"
+#include "page_color_management.h"
 #include "icons.h"
 #include "../printer_manager.h"
 #include "../queue.h"
 #include "../translations.h"
+#include "../bw_mode_widget.h"
+#include "../ab_softproof_view.h"
+#include "../g7_wizard.h"
+#include "../test_print.h"
+#include "../contact_sheet.h"
+#include "../step_repeat.h"
+#include "../profile_drag_drop.h"
+#include "../gamut_advisor_widget.h"
 
 #include <QApplication>
 #include <QButtonGroup>
@@ -56,7 +65,7 @@ const QString kShellQss = QStringLiteral(
     "  min-width:36px;min-height:36px;}"
     "#ribbon{background:#FFFFFF;border-bottom:1px solid #E4E4E0;}"
     "#ribbon QToolButton{border:none;border-radius:8px;background:transparent;color:#1A1A1A;"
-    "  font-size:12px;padding:6px 6px 4px;min-width:56px;}"
+    "  font-size:12px;padding:6px 2px 4px;min-width:48px;}"
     "#ribbon QToolButton:hover{background:#F5F5F3;}"
     "#ribbon QToolButton:pressed{background:#FCE8F3;color:#A8005F;}"
     "#ribbon QLabel#cap{font-size:11px;color:#5E5E5B;}"
@@ -90,6 +99,22 @@ QFrame* vline() {
     f->setObjectName("sep");
     f->setFixedWidth(1);
     return f;
+}
+
+// 原有功能部件（QWidget）以独立窗口打开：包一层对话框，关闭即销毁。
+void showTool(QWidget* parent, QWidget* content, const QString& title,
+              const QSize& size = QSize(860, 640)) {
+    auto* dlg = new QDialog(parent);
+    dlg->setAttribute(Qt::WA_DeleteOnClose);
+    dlg->setWindowTitle(title);
+    dlg->resize(size);
+    auto* v = new QVBoxLayout(dlg);
+    v->setContentsMargins(12, 12, 12, 12);
+    content->setParent(dlg);
+    v->addWidget(content);
+    dlg->show();
+    dlg->raise();
+    dlg->activateWindow();
 }
 
 }  // namespace
@@ -276,6 +301,22 @@ QWidget* ChrozaShell::buildRibbon(int module) {
                 {ic::Icon::RulerIc,   "Rulers", cmd("rulers")},
                 {ic::Icon::TilingIc,  "Guides", cmd("guides")},
             }},
+            {"Photo", {
+                {ic::Icon::Eye,          "B&&W tone", [this] {
+                    showTool(this, new BWModeWidget, plain("B&&W tone")); }},
+                {ic::Icon::Copy,         "A/B soft proof", [this] {
+                    showTool(this, new ABSoftProofView, plain("A/B soft proof"), {1100, 720}); }},
+                {ic::Icon::ContactSheet, "Contact sheet", [this] {
+                    showTool(this, new ContactSheetDialog, plain("Contact sheet")); }},
+                {ic::Icon::StepRepeat,   "Step && repeat", [this] {
+                    auto* d = new StepRepeatDialog(this);
+                    d->setAttribute(Qt::WA_DeleteOnClose);
+                    d->show(); }},
+                {ic::Icon::Printer,      "Test print", [this] {
+                    auto* d = new TestPrintDialog(this);
+                    d->setAttribute(Qt::WA_DeleteOnClose);
+                    d->show(); }},
+            }},
             {"Output", {
                 {ic::Icon::Printer,      "Print layout", cmd("submit")},
                 {ic::Icon::ContactSheet, "Job cost", cmd("cost")},
@@ -298,7 +339,15 @@ QWidget* ChrozaShell::buildRibbon(int module) {
                 {ic::Icon::Sliders,  "Linearization", cmd("lin")},
                 {ic::Icon::Clock,    "Recalibrate", cmd("recal")},
                 {ic::Icon::Eye,      "G7+ RGB", cmd("g7rgb")},
+                {ic::Icon::Eye,      "G7 wizard (CMYK)", [this] {
+                    showTool(this, new G7Wizard, plain("G7 wizard (CMYK)"), {1000, 720}); }},
                 {ic::Icon::AlertTriangle, "Out-of-gamut A/B", cmd("oogab")},
+                {ic::Icon::AlertTriangle, "Gamut advisor", [this] {
+                    showTool(this, new GamutAdvisorWidget, plain("Gamut advisor"), {560, 480}); }},
+            }},
+            {"Profiles", {
+                {ic::Icon::FolderOpen, "Profile library", [this] {
+                    showTool(this, new ProfileLibraryBrowser, plain("Profile library"), {760, 560}); }},
             }},
             {"Spot library", {
                 {ic::Icon::Copies, "Spot tuner", cmd("spottuner")},
@@ -332,7 +381,7 @@ QWidget* ChrozaShell::buildRibbon(int module) {
         if (gi > 0) h->addWidget(vline());
         auto* gw = new QWidget;
         auto* gv = new QVBoxLayout(gw);
-        gv->setContentsMargins(8, 0, 8, 0);
+        gv->setContentsMargins(5, 0, 5, 0);
         gv->setSpacing(2);
         auto* row = new QHBoxLayout;
         row->setSpacing(2);
@@ -435,7 +484,14 @@ void ChrozaShell::reloadPrinters() {
 // ---- 打印环境 / 生产与成本 ---------------------------------------------------
 
 QWidget* ChrozaShell::buildPrintEnvironments() {
-    return new CalibrationPage;   // 配置库 + 校准流程（建档向导）
+    auto* tabs = new QTabWidget;
+    tabs->setObjectName("modTabs");
+    tabs->setDocumentMode(true);
+    tabs->addTab(new CalibrationPage, QString());   // 配置库 + 校准流程（建档向导）
+    trTab_(tabs, 0, "Calibration");
+    tabs->addTab(new PageColorManagement, QString());   // 介质 / ICC / 渲染意图
+    trTab_(tabs, 1, "Colour management");
+    return tabs;
 }
 
 QWidget* ChrozaShell::buildProductionCost() {

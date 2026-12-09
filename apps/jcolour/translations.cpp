@@ -250,6 +250,21 @@ void Translator::initTranslations() {
         { "Dashboard", { "Dashboard", "仪表板", "儀表板" } },
         { "Job history", { "Job history", "作业记录", "作業記錄" } },
         { "繁體中文", { "繁體中文", "繁體中文", "繁體中文" } },
+        // ChrozaShell：接入原有全部功能（2026-12）
+        { "Photo", { "Photo", "照片工作流", "照片工作流" } },
+        { "B&&W tone", { "B&&W tone", "黑白色调", "黑白色調" } },
+        { "A/B soft proof", { "A/B proof", "软打样", "軟打樣" } },
+        { "Contact sheet", { "Contact sheet", "联系表", "聯繫表" } },
+        { "Step && repeat", { "Step && repeat", "多重复制", "多重複製" } },
+        { "Test print", { "Test print", "测试打印", "測試打印" } },
+        { "G7 wizard (CMYK)", { "G7 wizard", "G7 向导", "G7 嚮導" } },
+        { "Profile library", { "Profile library", "Profile 库", "Profile 庫" } },
+        { "Colour management", { "Colour management", "色彩管理", "色彩管理" } },
+        { "Calibration", { "Calibration", "建档校准", "建檔校準" } },
+        { "Gamut advisor", { "Gamut advisor", "色域建议", "色域建議" } },
+        { "Paper feed (metre rule)", { "Paper feed (metre rule)", "米尺走纸校正", "米尺走紙校正" } },
+        { "Check linearity", { "Check linearity", "检查线性", "檢查線性" } },
+        { "Profiles", { "Profiles", "特性文件", "特性文件" } },
     };
 }
 
